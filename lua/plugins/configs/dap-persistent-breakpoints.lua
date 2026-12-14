@@ -1,7 +1,7 @@
 local M = {
 	"Weissle/persistent-breakpoints.nvim",
+	dependencies = { "mfussenegger/nvim-dap" },
 	cond = not vim.g.started_by_firenvim and not vim.g.vscode,
-	event = "VeryLazy",
 }
 
 function M.init()
@@ -30,6 +30,7 @@ function M.config()
 	require("persistent-breakpoints").setup({
 		load_breakpoints_event = { "BufReadPost" },
 	})
+	require("persistent-breakpoints.api").load_breakpoints()
 end
 
 return M

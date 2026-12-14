@@ -1,5 +1,3 @@
--- NOTE: DAP is currently loaded by the dap-persistent-breakpoints plugin
-
 local M = {
 	"mfussenegger/nvim-dap",
 	dependencies = {
@@ -8,14 +6,23 @@ local M = {
 		"rcarriga/nvim-dap-ui",
 		-- "theHamsta/nvim-dap-virtual-text",
 		"LiadOz/nvim-dap-repl-highlights",
-		"Weissle/persistent-breakpoints.nvim",
 	},
 	cmd = {
-		"DapToggleBreakpoint",
 		"DapClearBreakpoints",
-		"DapListBreakpoints",
 		"DapContinue",
-		"DapTest",
+		"DapDisconnect",
+		"DapEval",
+		"DapNew",
+		"DapPause",
+		"DapRestartFrame",
+		"DapSetLogLevel",
+		"DapShowLog",
+		"DapStepInto",
+		"DapStepOut",
+		"DapStepOver",
+		"DapTerminate",
+		"DapToggleBreakpoint",
+		"DapToggleRepl",
 	},
 	cond = not vim.g.started_by_firenvim and not vim.g.vscode,
 }
@@ -104,6 +111,9 @@ function M.config()
 		},
 		name = "lldb",
 	}
+
+	-- Restore saved breakpoints after defining the signs and before the first DAP action.
+	require("lazy").load({ plugins = "persistent-breakpoints.nvim" })
 end
 
 return M

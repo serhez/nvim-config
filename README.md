@@ -24,6 +24,8 @@ CodeDiff's side explorer opens in tree view; press `i` there to switch between t
 CodeDiff wraps lines in its inline view. Side-by-side and conflict views keep lines unwrapped to preserve pane alignment.
 For Python files, Outline skips `pytest_language_server` so `ty` can provide document symbols.
 
+The debugger loads on the first debugging command or mapping, such as `:DapContinue` or `<leader>db`. Saved breakpoint signs appear in the gutter once the debugger loads.
+
 Split sizes stay fixed when switching windows; use Alt+arrow keys to resize them manually.
 
 In Herdr or tmux, automatic sessions are separated by tab or window. Files over 2 MB open in a new pane with the minimal Neovim config by default.
